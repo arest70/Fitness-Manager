@@ -1,0 +1,202 @@
+﻿<Page x:Class="fitness_manager.Views.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BackgroundBrush}"
+      Title="Спеціалізації · Ціни">
+
+    <Grid Margin="16">
+        <TabControl Style="{StaticResource RoundedTabControl}">
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 1: СПЕЦІАЛІЗАЦІЇ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="🎓 Спеціалізації" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Спеціалізації тренерів" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                        </Border>
+
+                        <DataGrid x:Name="GridSpec" Grid.Row="1"
+                                  Style="{StaticResource GymDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                                  RowStyle="{StaticResource GymDataGridRow}"
+                                  CellStyle="{StaticResource GymDataGridCell}"
+                                  SelectionChanged="GridSpec_SelectionChanged"
+                                  BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"    Binding="{Binding Id}"          Width="60"/>
+                                <DataGridTextColumn Header="НАЗВА" Binding="{Binding Name}"        Width="200"/>
+                                <DataGridTextColumn Header="ОПИС"  Binding="{Binding Description}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Padding="12,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="+ Додати" Style="{StaticResource PrimaryButton}"
+                                        Click="BtnSpecAdd_Click" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnSpecEdit" Content="✏ Редагувати" Style="{StaticResource SecondaryButton}"
+                                        Click="BtnSpecEdit_Click" Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="BtnSpecDelete" Content="🗑 Видалити" Style="{StaticResource DangerButton}"
+                                        Click="BtnSpecDelete_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Права панель спеціалізацій -->
+                    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Padding="16">
+                        <StackPanel>
+                            <StackPanel x:Name="SpecEmpty" HorizontalAlignment="Center" Margin="0,60,0,0">
+                                <TextBlock Text="🎓" FontSize="48" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Виберіть або додайте" Foreground="{StaticResource TextSecondaryBrush}"
+                                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="SpecForm" Visibility="Collapsed">
+                                <TextBlock x:Name="TxtSpecFormTitle" FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                <TextBlock Text="НАЗВА" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtSpecName" Style="{StaticResource GymTextBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtSpecDesc" Style="{StaticResource GymTextBox}"
+                                         Height="80" TextWrapping="Wrap" AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto" Margin="0,0,0,20"/>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="💾 Зберегти" Style="{StaticResource PrimaryButton}"
+                                            Click="BtnSpecSave_Click" Margin="0,0,8,0"/>
+                                    <Button Content="Скасувати" Style="{StaticResource SecondaryButton}"
+                                            Click="BtnSpecCancel_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel x:Name="SpecDetails" Visibility="Collapsed">
+                                <TextBlock x:Name="DtlSpecName" FontSize="18" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock x:Name="DtlSpecDesc" FontSize="13" TextWrapping="Wrap"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 2: ПЛАНИ / ЦІНИ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="💰 Плани та ціни" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Плани абонементів" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                        </Border>
+
+                        <DataGrid x:Name="GridPlans" Grid.Row="1"
+                                  Style="{StaticResource GymDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                                  RowStyle="{StaticResource GymDataGridRow}"
+                                  CellStyle="{StaticResource GymDataGridCell}"
+                                  SelectionChanged="GridPlans_SelectionChanged"
+                                  BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"       Binding="{Binding Id}"                  Width="60"/>
+                                <DataGridTextColumn Header="НАЗВА"    Binding="{Binding Name}"                Width="180"/>
+                                <DataGridTextColumn Header="ТРИВАЛІСТЬ" Binding="{Binding DurationDays}"      Width="110"
+                                                    ElementStyle="{StaticResource {x:Type TextBlock}}"/>
+                                <DataGridTextColumn Header="ЦІНА (грн)" Binding="{Binding Price, StringFormat=N2}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Padding="12,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="+ Додати" Style="{StaticResource PrimaryButton}"
+                                        Click="BtnPlanAdd_Click" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnPlanEdit" Content="✏ Редагувати" Style="{StaticResource SecondaryButton}"
+                                        Click="BtnPlanEdit_Click" Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="BtnPlanDelete" Content="🗑 Видалити" Style="{StaticResource DangerButton}"
+                                        Click="BtnPlanDelete_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Права панель планів -->
+                    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Padding="16">
+                        <StackPanel>
+                            <StackPanel x:Name="PlanEmpty" HorizontalAlignment="Center" Margin="0,60,0,0">
+                                <TextBlock Text="💰" FontSize="48" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Виберіть або додайте план" Foreground="{StaticResource TextSecondaryBrush}"
+                                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="PlanForm" Visibility="Collapsed">
+                                <TextBlock x:Name="TxtPlanFormTitle" FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                <TextBlock Text="НАЗВА ПЛАНУ" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtPlanName" Style="{StaticResource GymTextBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="ТРИВАЛІСТЬ (днів)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtPlanDays" Style="{StaticResource GymTextBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="ЦІНА (грн)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtPlanPrice" Style="{StaticResource GymTextBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="TxtPlanDesc" Style="{StaticResource GymTextBox}"
+                                         Height="70" TextWrapping="Wrap" AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto" Margin="0,0,0,20"/>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="💾 Зберегти" Style="{StaticResource PrimaryButton}"
+                                            Click="BtnPlanSave_Click" Margin="0,0,8,0"/>
+                                    <Button Content="Скасувати" Style="{StaticResource SecondaryButton}"
+                                            Click="BtnPlanCancel_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel x:Name="PlanDetails" Visibility="Collapsed">
+                                <TextBlock x:Name="DtlPlanName" FontSize="20" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DtlPlanPrice" FontSize="28" FontWeight="Black"
+                                           Foreground="{StaticResource AccentBrush}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DtlPlanDays" Foreground="{StaticResource TextSecondaryBrush}"
+                                           FontSize="13" Margin="0,0,0,16"/>
+                                <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock x:Name="DtlPlanDesc" FontSize="13" TextWrapping="Wrap"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>

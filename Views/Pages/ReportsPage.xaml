@@ -1,0 +1,207 @@
+﻿<Page x:Class="fitness_manager.Views.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BackgroundBrush}"
+      Title="Звіти">
+
+    <Grid Margin="16">
+        <TabControl Style="{StaticResource RoundedTabControl}">
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 1: АБОНЕМЕНТИ ЩО ЗАКІНЧУЮТЬСЯ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="⏳ Закінчуються" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⏳" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Абонементи що закінчуються" FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Менше 7 днів до завершення" FontSize="12"
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="🔄 Оновити" Style="{StaticResource SecondaryButton}"
+                                    Click="BtnRefreshExpiring_Click" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid x:Name="GridExpiring" Grid.Row="1"
+                              Style="{StaticResource GymDataGrid}"
+                              ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                              RowStyle="{StaticResource GymDataGridRow}"
+                              CellStyle="{StaticResource GymDataGridCell}"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"        Binding="{Binding Id}"                  Width="50"/>
+                            <DataGridTextColumn Header="КЛІЄНТ"    Binding="{Binding Client.FullName}"     Width="180"/>
+                            <DataGridTextColumn Header="ТРЕНЕР"    Binding="{Binding Trainer.FullName}"    Width="180"/>
+                            <DataGridTextColumn Header="ПЛАН"      Binding="{Binding Plan.Name}"           Width="150"/>
+                            <DataGridTextColumn Header="КІНЕЦЬ"    Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                            <DataGridTemplateColumn Header="ЗАЛИШИЛОСЬ" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" Background="#FFF3E0">
+                                            <TextBlock Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"
+                                                       Text="{Binding DaysLeft, StringFormat={}{0} дн.}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 2: ТОП ТРЕНЕРИ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="🏆 Топ тренери" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏆" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Тренери з найбільшою кількістю клієнтів" FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="За активними абонементами" FontSize="12"
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="🔄 Оновити" Style="{StaticResource SecondaryButton}"
+                                    Click="BtnRefreshTopTrainers_Click" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid x:Name="GridTopTrainers" Grid.Row="1"
+                              Style="{StaticResource GymDataGrid}"
+                              ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                              RowStyle="{StaticResource GymDataGridRow}"
+                              CellStyle="{StaticResource GymDataGridCell}"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"              Binding="{Binding Rank}"                Width="50"/>
+                            <DataGridTextColumn Header="ТРЕНЕР"         Binding="{Binding TrainerName}"        Width="200"/>
+                            <DataGridTextColumn Header="СПЕЦІАЛІЗАЦІЯ"  Binding="{Binding Specialty}"          Width="*"/>
+                            <DataGridTemplateColumn Header="КЛІЄНТІВ" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" Background="#FFF3E0">
+                                            <TextBlock Text="{Binding ClientCount}" FontWeight="Bold"
+                                                       Foreground="{StaticResource AccentBrush}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 3: НАЙСТАРІШІ КЛІЄНТИ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="📅 Найстаріші клієнти" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📅" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Клієнти з найбільшим стажем" FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Найдавніша дата вступу до клубу" FontSize="12"
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="🔄 Оновити" Style="{StaticResource SecondaryButton}"
+                                    Click="BtnRefreshOldest_Click" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid x:Name="GridOldest" Grid.Row="1"
+                              Style="{StaticResource GymDataGrid}"
+                              ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                              RowStyle="{StaticResource GymDataGridRow}"
+                              CellStyle="{StaticResource GymDataGridCell}"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"          Binding="{Binding Rank}"        Width="50"/>
+                            <DataGridTextColumn Header="КЛІЄНТ"    Binding="{Binding FullName}"    Width="200"/>
+                            <DataGridTextColumn Header="ТЕЛЕФОН"   Binding="{Binding Phone}"       Width="140"/>
+                            <DataGridTextColumn Header="ДАТА ВСТУПУ" Binding="{Binding JoinDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                            <DataGridTemplateColumn Header="СТАЖ" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding YearsInClub}" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 4: СТАТИСТИКА
+            ══════════════════════════════════════════ -->
+            <TabItem Header="📊 Статистика" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Загальна статистика" FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Зведені дані по всьому клубу" FontSize="12"
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="🔄 Оновити" Style="{StaticResource SecondaryButton}"
+                                    Click="BtnRefreshStats_Click" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid x:Name="GridStats" Grid.Row="1"
+                              Style="{StaticResource GymDataGrid}"
+                              ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                              RowStyle="{StaticResource GymDataGridRow}"
+                              CellStyle="{StaticResource GymDataGridCell}"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ПОКАЗНИК" Binding="{Binding Metric}" Width="250"
+                                                ElementStyle="{StaticResource {x:Type TextBlock}}"/>
+                            <DataGridTemplateColumn Header="ЗНАЧЕННЯ" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Value}" FontSize="15" FontWeight="Bold"
+                                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="ПРИМІТКА" Binding="{Binding Note}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>

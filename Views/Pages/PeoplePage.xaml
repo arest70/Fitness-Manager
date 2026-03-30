@@ -1,0 +1,445 @@
+﻿<Page x:Class="fitness_manager.Views.Pages.PeoplePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:conv="clr-namespace:fitness_manager.Converters"
+      Background="{StaticResource BackgroundBrush}"
+      Title="Клієнти · Тренери · Досягнення">
+
+    <Page.Resources>
+        <conv:PathToImageConverter     x:Key="PathToImg"/>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <conv:NullToVisibilityConverter x:Key="NullToVis"/>
+    </Page.Resources>
+
+    <Grid Margin="16">
+        <TabControl Style="{StaticResource RoundedTabControl}">
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 1: КЛІЄНТИ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="👤 Клієнти" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Таблиця -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <DockPanel>
+                                <TextBlock Text="Список клієнтів" FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TxtClientSearch" DockPanel.Dock="Right"
+                                         Style="{StaticResource GymTextBox}" Width="180"
+                                         HorizontalAlignment="Right"
+                                         TextChanged="TxtClientSearch_TextChanged"/>
+                            </DockPanel>
+                        </Border>
+
+                        <DataGrid x:Name="GridClients" Grid.Row="1"
+                                  Style="{StaticResource GymDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                                  RowStyle="{StaticResource GymDataGridRow}"
+                                  CellStyle="{StaticResource GymDataGridCell}"
+                                  SelectionChanged="GridClients_SelectionChanged"
+                                  BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"        Binding="{Binding Id}"         Width="50"/>
+                                <DataGridTextColumn Header="ІМ'Я"      Binding="{Binding FirstName}"  Width="120"/>
+                                <DataGridTextColumn Header="ПРІЗВИЩЕ"  Binding="{Binding LastName}"   Width="130"/>
+                                <DataGridTextColumn Header="ТЕЛЕФОН"   Binding="{Binding Phone}"      Width="120"/>
+                                <DataGridTextColumn Header="EMAIL"     Binding="{Binding Email}"      Width="160"/>
+                                <DataGridTextColumn Header="ДАТА ВСТУПУ" Binding="{Binding JoinDate, StringFormat=dd.MM.yyyy}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Padding="12,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="+ Додати" Style="{StaticResource PrimaryButton}"
+                                        Click="BtnClientAdd_Click" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnClientEdit" Content="✏ Редагувати" Style="{StaticResource SecondaryButton}"
+                                        Click="BtnClientEdit_Click" Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="BtnClientDelete" Content="🗑 Видалити" Style="{StaticResource DangerButton}"
+                                        Click="BtnClientDelete_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Деталі клієнта -->
+                    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Padding="16">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+
+                                <!-- Порожньо -->
+                                <StackPanel x:Name="ClientEmpty" HorizontalAlignment="Center" Margin="0,60,0,0">
+                                    <TextBlock Text="👤" FontSize="48" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Виберіть клієнта" Foreground="{StaticResource TextSecondaryBrush}"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                </StackPanel>
+
+                                <!-- Форма -->
+                                <StackPanel x:Name="ClientForm" Visibility="Collapsed">
+                                    <TextBlock x:Name="TxtClientFormTitle" FontSize="14" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="ІМ'Я" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtClientFirst" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ПРІЗВИЩЕ" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtClientLast" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtClientPhone" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="EMAIL" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtClientEmail" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ДАТА ВСТУПУ" Style="{StaticResource FieldLabel}"/>
+                                    <DatePicker x:Name="DpClientJoin" Style="{StaticResource GymDatePicker}" Margin="0,0,0,10"/>
+
+                                    <!-- Фото -->
+                                    <TextBlock Text="ФОТО" Style="{StaticResource FieldLabel}"/>
+                                    <Grid Margin="0,0,0,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtClientPhoto" Style="{StaticResource GymTextBox}"
+                                                 IsReadOnly="True" Grid.Column="0"/>
+                                        <Button Content="📁" Grid.Column="1" Margin="6,0,0,0"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Click="BtnClientPickPhoto_Click" Padding="10,8"/>
+                                    </Grid>
+
+                                    <!-- Прев'ю фото -->
+                                    <Border Width="120" Height="120" CornerRadius="60"
+                                            Background="{StaticResource BackgroundBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                            HorizontalAlignment="Left" Margin="0,0,0,16"
+                                            ClipToBounds="True">
+                                        <Image x:Name="ImgClientPreview"
+                                               Source="{Binding Text, ElementName=TxtClientPhoto, Converter={StaticResource PathToImg}}"
+                                               Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="💾 Зберегти" Style="{StaticResource PrimaryButton}"
+                                                Click="BtnClientSave_Click" Margin="0,0,8,0"/>
+                                        <Button Content="Скасувати" Style="{StaticResource SecondaryButton}"
+                                                Click="BtnClientCancel_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Деталі перегляд -->
+                                <StackPanel x:Name="ClientDetails" Visibility="Collapsed">
+                                    <!-- Фото -->
+                                    <Border Width="100" Height="100" CornerRadius="50"
+                                            Background="{StaticResource BackgroundBrush}"
+                                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"
+                                            HorizontalAlignment="Left" ClipToBounds="True" Margin="0,0,0,12">
+                                        <Image x:Name="ImgClientDetail" Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="DtlClientName" FontSize="18" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="DtlClientJoin" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
+                                    <TextBlock x:Name="DtlClientPhone" FontSize="13" Margin="0,0,0,10"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+
+                                    <TextBlock Text="EMAIL" Style="{StaticResource FieldLabel}"/>
+                                    <TextBlock x:Name="DtlClientEmail" FontSize="13" Margin="0,0,0,10"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 2: ТРЕНЕРИ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="🏃 Тренери" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Список тренерів" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                        </Border>
+
+                        <DataGrid x:Name="GridTrainers" Grid.Row="1"
+                                  Style="{StaticResource GymDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                                  RowStyle="{StaticResource GymDataGridRow}"
+                                  CellStyle="{StaticResource GymDataGridCell}"
+                                  SelectionChanged="GridTrainers_SelectionChanged"
+                                  BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"            Binding="{Binding Id}"                Width="50"/>
+                                <DataGridTextColumn Header="ІМ'Я"          Binding="{Binding FirstName}"        Width="120"/>
+                                <DataGridTextColumn Header="ПРІЗВИЩЕ"      Binding="{Binding LastName}"         Width="130"/>
+                                <DataGridTextColumn Header="СПЕЦІАЛІЗАЦІЯ" Binding="{Binding Specialty.Name}"   Width="150"/>
+                                <DataGridTextColumn Header="ТЕЛЕФОН"       Binding="{Binding Phone}"            Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Padding="12,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="+ Додати" Style="{StaticResource PrimaryButton}"
+                                        Click="BtnTrainerAdd_Click" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnTrainerEdit" Content="✏ Редагувати" Style="{StaticResource SecondaryButton}"
+                                        Click="BtnTrainerEdit_Click" Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="BtnTrainerDelete" Content="🗑 Видалити" Style="{StaticResource DangerButton}"
+                                        Click="BtnTrainerDelete_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Деталі тренера -->
+                    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Padding="16">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <StackPanel x:Name="TrainerEmpty" HorizontalAlignment="Center" Margin="0,60,0,0">
+                                    <TextBlock Text="🏃" FontSize="48" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Виберіть тренера" Foreground="{StaticResource TextSecondaryBrush}"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="TrainerForm" Visibility="Collapsed">
+                                    <TextBlock x:Name="TxtTrainerFormTitle" FontSize="14" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="ІМ'Я" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtTrainerFirst" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ПРІЗВИЩЕ" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtTrainerLast" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="СПЕЦІАЛІЗАЦІЯ" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="CboTrainerSpecialty" Style="{StaticResource GymComboBox}"
+                                              DisplayMemberPath="Name" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtTrainerPhone" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="EMAIL" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtTrainerEmail" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <!-- Фото -->
+                                    <TextBlock Text="ФОТО" Style="{StaticResource FieldLabel}"/>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtTrainerPhoto" Style="{StaticResource GymTextBox}"
+                                                 IsReadOnly="True" Grid.Column="0"/>
+                                        <Button Content="📁" Grid.Column="1" Margin="6,0,0,0"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Click="BtnTrainerPickPhoto_Click" Padding="10,8"/>
+                                    </Grid>
+
+                                    <Border Width="120" Height="120" CornerRadius="60"
+                                            Background="{StaticResource BackgroundBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                            HorizontalAlignment="Left" Margin="0,0,0,16" ClipToBounds="True">
+                                        <Image x:Name="ImgTrainerPreview"
+                                               Source="{Binding Text, ElementName=TxtTrainerPhoto, Converter={StaticResource PathToImg}}"
+                                               Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="💾 Зберегти" Style="{StaticResource PrimaryButton}"
+                                                Click="BtnTrainerSave_Click" Margin="0,0,8,0"/>
+                                        <Button Content="Скасувати" Style="{StaticResource SecondaryButton}"
+                                                Click="BtnTrainerCancel_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel x:Name="TrainerDetails" Visibility="Collapsed">
+                                    <Border Width="100" Height="100" CornerRadius="50"
+                                            Background="{StaticResource BackgroundBrush}"
+                                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"
+                                            HorizontalAlignment="Left" ClipToBounds="True" Margin="0,0,0,12">
+                                        <Image x:Name="ImgTrainerDetail" Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="DtlTrainerName" FontSize="18" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="DtlTrainerSpec" Foreground="{StaticResource AccentBrush}"
+                                               FontSize="13" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
+                                    <TextBlock x:Name="DtlTrainerPhone" FontSize="13" Margin="0,0,0,10"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+
+                                    <TextBlock Text="EMAIL" Style="{StaticResource FieldLabel}"/>
+                                    <TextBlock x:Name="DtlTrainerEmail" FontSize="13"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════
+                 ТАБ 3: ДОСЯГНЕННЯ
+            ══════════════════════════════════════════ -->
+            <TabItem Header="🏆 Досягнення" Style="{StaticResource RoundedTabItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="340"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Досягнення клієнтів" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                        </Border>
+
+                        <DataGrid x:Name="GridAchievements" Grid.Row="1"
+                                  Style="{StaticResource GymDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource GymDataGridColumnHeader}"
+                                  RowStyle="{StaticResource GymDataGridRow}"
+                                  CellStyle="{StaticResource GymDataGridCell}"
+                                  SelectionChanged="GridAchievements_SelectionChanged"
+                                  BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"      Binding="{Binding Id}"              Width="50"/>
+                                <DataGridTextColumn Header="КЛІЄНТ"  Binding="{Binding Client.FullName}"  Width="160"/>
+                                <DataGridTextColumn Header="НАЗВА"   Binding="{Binding Title}"            Width="*"/>
+                                <DataGridTextColumn Header="ДАТА"    Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="90"/>
+                                <DataGridTemplateColumn Header="МЕДІА" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding IsUrl, Converter={StaticResource BoolToVis}}"
+                                                       VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Padding="12,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="+ Додати" Style="{StaticResource PrimaryButton}"
+                                        Click="BtnAchAdd_Click" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnAchEdit" Content="✏ Редагувати" Style="{StaticResource SecondaryButton}"
+                                        Click="BtnAchEdit_Click" Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="BtnAchDelete" Content="🗑 Видалити" Style="{StaticResource DangerButton}"
+                                        Click="BtnAchDelete_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Деталі досягнення -->
+                    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Padding="16">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <StackPanel x:Name="AchEmpty" HorizontalAlignment="Center" Margin="0,60,0,0">
+                                    <TextBlock Text="🏆" FontSize="48" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Виберіть досягнення" Foreground="{StaticResource TextSecondaryBrush}"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="AchForm" Visibility="Collapsed">
+                                    <TextBlock x:Name="TxtAchFormTitle" FontSize="14" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="КЛІЄНТ" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="CboAchClient" Style="{StaticResource GymComboBox}"
+                                              DisplayMemberPath="FullName" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="НАЗВА ДОСЯГНЕННЯ" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtAchTitle" Style="{StaticResource GymTextBox}" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="TxtAchDesc" Style="{StaticResource GymTextBox}"
+                                             Height="60" TextWrapping="Wrap" AcceptsReturn="True"
+                                             VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="ДАТА" Style="{StaticResource FieldLabel}"/>
+                                    <DatePicker x:Name="DpAchDate" Style="{StaticResource GymDatePicker}" Margin="0,0,0,10"/>
+
+                                    <!-- Медіа: локальне або URL -->
+                                    <TextBlock Text="МЕДІА (файл або URL)" Style="{StaticResource FieldLabel}"/>
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtAchMedia" Style="{StaticResource GymTextBox}" Grid.Column="0"/>
+                                        <Button Content="📁" Grid.Column="1" Margin="6,0,0,0"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Click="BtnAchPickMedia_Click" Padding="10,8"/>
+                                    </Grid>
+                                    <TextBlock Text="Або введіть URL посилання вручну" FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="💾 Зберегти" Style="{StaticResource PrimaryButton}"
+                                                Click="BtnAchSave_Click" Margin="0,0,8,0"/>
+                                        <Button Content="Скасувати" Style="{StaticResource SecondaryButton}"
+                                                Click="BtnAchCancel_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel x:Name="AchDetails" Visibility="Collapsed">
+                                    <TextBlock x:Name="DtlAchTitle" FontSize="16" FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DtlAchClient" Foreground="{StaticResource AccentBrush}"
+                                               FontSize="13" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="DtlAchDate" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" Margin="0,0,0,16"/>
+
+                                    <TextBlock Text="ОПИС" Style="{StaticResource FieldLabel}"/>
+                                    <TextBlock x:Name="DtlAchDesc" FontSize="13" TextWrapping="Wrap"
+                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                                    <!-- Кнопка відкрити медіа -->
+                                    <Button x:Name="BtnOpenMedia" Content="▶ Відкрити медіа"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Click="BtnOpenMedia_Click"
+                                            HorizontalAlignment="Left"
+                                            Visibility="Collapsed"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>

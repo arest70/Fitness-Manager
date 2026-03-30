@@ -1,0 +1,51 @@
+﻿<Window x:Class="fitness_manager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🏋 FitnessManager ♂" Height="750" Width="1200"
+        MinHeight="600" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+
+    <DockPanel>
+        <!-- ═══ NAV BAR ═══ -->
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource NavBrush}"
+                Padding="20,0">
+            <DockPanel Height="56">
+
+                <!-- Logo -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                            Margin="0,0,32,0">
+                    <TextBlock Text="♂" FontSize="22" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="FITNESS" Foreground="{StaticResource AccentBrush}"
+                               FontSize="16" FontWeight="Black" VerticalAlignment="Center"/>
+                    <TextBlock Text="MANAGER" Foreground="White"
+                               FontSize="16" FontWeight="Light" VerticalAlignment="Center"
+                               Margin="4,0,0,0"/>
+                </StackPanel>
+
+                <!-- Nav buttons -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnSubscriptions" Content="Абонементи"
+                            Click="BtnSubscriptions_Click"
+                            Style="{StaticResource NavButton}"/>
+                    <Button x:Name="BtnPeople" Content="Клієнти · Тренери · Досягнення"
+                            Click="BtnPeople_Click"
+                            Style="{StaticResource NavButton}"/>
+                    <Button x:Name="BtnCatalog" Content="Спец. · Ціни"
+                            Click="BtnCatalog_Click"
+                            Style="{StaticResource NavButton}"/>
+                    <Button x:Name="BtnReports" Content="Звіти"
+                            Click="BtnReports_Click"
+                            Style="{StaticResource NavButton}"/>
+                </StackPanel>
+
+            </DockPanel>
+        </Border>
+
+        <!-- ═══ CONTENT FRAME ═══ -->
+        <Frame x:Name="MainFrame"
+               NavigationUIVisibility="Hidden"
+               Background="{StaticResource BackgroundBrush}"/>
+    </DockPanel>
+</Window>
